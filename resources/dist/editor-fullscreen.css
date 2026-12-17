@@ -1,0 +1,74 @@
+.fi-fo-rich-editor.sk-editor-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--color-white, #fff);
+}
+
+.dark .fi-fo-rich-editor.sk-editor-fullscreen {
+    background-color: var(--gray-900);
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen .fi-fo-rich-editor-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: inherit;
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen .fi-fo-rich-editor-main {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen .ProseMirror {
+    min-height: 100%;
+    max-height: none;
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen [data-editor-fullscreen-toggle] {
+    background-color: var(--primary-50);
+    color: var(--primary-600);
+}
+
+.dark .fi-fo-rich-editor.sk-editor-fullscreen [data-editor-fullscreen-toggle] {
+    background-color: color-mix(in oklab, var(--primary-400) 10%, transparent);
+    color: var(--primary-400);
+}
+
+body:has(.fi-fo-rich-editor.sk-editor-fullscreen) {
+    overflow: hidden;
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen .fi-fo-rich-editor-toolbar {
+    justify-content: center;
+    padding-block: .75rem;
+    padding-inline: 1rem;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 11%, transparent);
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen .ProseMirror {
+    box-sizing: border-box;
+    width: min(100%, 54rem);
+    margin-inline: auto;
+    padding: clamp(1.25rem, 3.5vw, 3.25rem) clamp(1rem, 4vw, 2rem) 20vh;
+    line-height: 1.75;
+    font-size: 1.0625rem;
+}
+
+.fi-fo-rich-editor.sk-editor-fullscreen .ProseMirror img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 40rem) {
+    .fi-fo-rich-editor.sk-editor-fullscreen .fi-fo-rich-editor-toolbar {
+        padding: .5rem;
+    }
+}
